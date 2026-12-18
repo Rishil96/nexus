@@ -1,4 +1,5 @@
 from langchain_openai import ChatOpenAI
+
 from nexus.config import settings
 from nexus.graph.registry import tools_list
 from nexus.graph.state import State

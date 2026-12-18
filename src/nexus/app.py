@@ -1,6 +1,8 @@
-import streamlit as st
 import uuid
+
+import streamlit as st
 from langchain_core.messages import HumanMessage
+
 from nexus.graph.builder import graph
 
 # UI

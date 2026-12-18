@@ -1,7 +1,8 @@
 import datetime
 import random
-from langchain_core.tools import tool
 from zoneinfo import ZoneInfo
+
+from langchain_core.tools import tool
 
 # Constants
 HEADS = "Heads"
