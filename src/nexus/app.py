@@ -31,7 +31,11 @@ for message in messages:
 if prompt:
     with st.chat_message("user"):
         st.write(prompt)
-    # AI message response
-    ai_response = graph.invoke({"messages": [HumanMessage(str(prompt))]}, config=config)
-    with st.chat_message("ai"):
-        st.write(ai_response["messages"][-1].content)
+    try:
+        # AI message response
+        with st.spinner("Thinking..."):
+            ai_response = graph.invoke({"messages": [HumanMessage(str(prompt))]}, config=config)
+        with st.chat_message("ai"):
+            st.write(ai_response["messages"][-1].content)
+    except Exception as e:
+        st.error(f"Something went wrong: {e}")
